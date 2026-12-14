@@ -34,24 +34,26 @@ class TirIdentificationViewSpec extends InputTextViewBehaviours[String] {
 
   override val prefix: String = "traderDetails.holderOfTransit.tirIdentification"
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaNumStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaNumStr)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Trader details - Transit holder")
+  behave.like(pageWithSectionCaption("Trader details - Transit holder"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("For example, AAA/999/99999.")
+  behave.like(pageWithHint("For example, AAA/999/99999."))
 
-  behave like pageWithContent(
-    "p",
-    "The TIR holder is the person responsible for the transit procedure. They can submit the declaration themselves or a third party can do it on their behalf."
+  behave.like(
+    pageWithContent(
+      "p",
+      "The TIR holder is the person responsible for the transit procedure. They can submit the declaration themselves or a third party can do it on their behalf."
+    )
   )
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

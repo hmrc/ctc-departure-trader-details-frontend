@@ -149,4 +149,5 @@ class NameControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
     }
   }
+
 }

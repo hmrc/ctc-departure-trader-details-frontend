@@ -128,4 +128,5 @@ class RepresentativeDomainSpec extends SpecBase with UserAnswersSpecHelper with 
       }
     }
   }
+
 }

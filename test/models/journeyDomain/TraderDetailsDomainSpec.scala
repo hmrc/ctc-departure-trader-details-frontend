@@ -31,7 +31,7 @@ import org.scalacheck.Gen
 import pages.consignment.*
 import pages.external.{DeclarationTypePage, SecurityDetailsTypePage}
 import pages.sections.TraderDetailsSection
-import pages.{holderOfTransit => hot, ActingAsRepresentativePage}
+import pages.{ActingAsRepresentativePage, holderOfTransit => hot}
 
 class TraderDetailsDomainSpec extends SpecBase with UserAnswersSpecHelper with Generators {
 
@@ -332,4 +332,5 @@ class TraderDetailsDomainSpec extends SpecBase with UserAnswersSpecHelper with G
       }
     }
   }
+
 }

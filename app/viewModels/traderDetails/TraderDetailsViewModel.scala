@@ -32,13 +32,15 @@ case class TraderDetailsViewModel(sections: Seq[Section])
 object TraderDetailsViewModel {
 
   class TraderDetailsViewModelProvider @Inject() (
-    headerViewModel: HeaderViewModelProvider,
-    holderOfTransitViewModelProvider: HolderOfTransitViewModelProvider,
-    representativeViewModelProvider: RepresentativeViewModelProvider,
-    consignmentViewModelProvider: ConsignmentViewModelProvider
+      headerViewModel: HeaderViewModelProvider,
+      holderOfTransitViewModelProvider: HolderOfTransitViewModelProvider,
+      representativeViewModelProvider: RepresentativeViewModelProvider,
+      consignmentViewModelProvider: ConsignmentViewModelProvider
   ) {
 
-    def apply(userAnswers: UserAnswers)(implicit messages: Messages, config: FrontendAppConfig): TraderDetailsViewModel = {
+    def apply(
+        userAnswers: UserAnswers
+    )(implicit messages: Messages, config: FrontendAppConfig): TraderDetailsViewModel = {
       val mode = CheckMode
       new TraderDetailsViewModel(
         headerViewModel.apply(userAnswers, mode).sections ++
@@ -47,5 +49,7 @@ object TraderDetailsViewModel {
           consignmentViewModelProvider.apply(userAnswers, mode).sections
       )
     }
+
   }
+
 }

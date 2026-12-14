@@ -33,34 +33,31 @@ class EoriYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when false" - {
-        "must clean up EoriPage" in {
-          forAll(arbitrary[String]) {
-            eori =>
-              val preChange  = emptyUserAnswers.setValue(EoriPage, eori)
-              val postChange = preChange.setValue(EoriYesNoPage, false)
+        "must clean up EoriPage" in
+          forAll(arbitrary[String]) { eori =>
+            val preChange  = emptyUserAnswers.setValue(EoriPage, eori)
+            val postChange = preChange.setValue(EoriYesNoPage, false)
 
-              postChange.get(EoriPage) mustNot be(defined)
+            postChange.get(EoriPage) mustNot be(defined)
           }
-        }
       }
 
       "when true selected" - {
-        "must clean up name, country and address page" in {
-          forAll(arbitrary[String], arbitrary[Country], arbitrary[DynamicAddress]) {
-            (name, country, address) =>
-              val preChange = emptyUserAnswers
-                .setValue(NamePage, name)
-                .setValue(CountryPage, country)
-                .setValue(AddressPage, address)
+        "must clean up name, country and address page" in
+          forAll(arbitrary[String], arbitrary[Country], arbitrary[DynamicAddress]) { (name, country, address) =>
+            val preChange = emptyUserAnswers
+              .setValue(NamePage, name)
+              .setValue(CountryPage, country)
+              .setValue(AddressPage, address)
 
-              val postChange = preChange.setValue(EoriYesNoPage, true)
+            val postChange = preChange.setValue(EoriYesNoPage, true)
 
-              postChange.get(NamePage) mustNot be(defined)
-              postChange.get(CountryPage) mustNot be(defined)
-              postChange.get(AddressPage) mustNot be(defined)
+            postChange.get(NamePage) mustNot be(defined)
+            postChange.get(CountryPage) mustNot be(defined)
+            postChange.get(AddressPage) mustNot be(defined)
           }
-        }
       }
     }
   }
+
 }

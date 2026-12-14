@@ -39,57 +39,48 @@ class ErrorHandlerSpec extends SpecBase with AppWithDefaultMockFixtures with Res
       redirectLocation(result).value mustEqual frontendAppConfig.notFoundUrl
     }
 
-    "must redirect to BadRequest page when given a client error (400-499)" in {
+    "must redirect to BadRequest page when given a client error (400-499)" in
+      forAll(Gen.choose(400, 499).suchThat(_ != 404)) { clientErrorCode =>
+        beforeEach()
 
-      forAll(Gen.choose(400, 499).suchThat(_ != 404)) {
-        clientErrorCode =>
-          beforeEach()
+        val result: Future[Result] = handler.onClientError(fakeRequest, clientErrorCode)
 
-          val result: Future[Result] = handler.onClientError(fakeRequest, clientErrorCode)
-
-          status(result) mustEqual SEE_OTHER
-          redirectLocation(result).value mustEqual s"${frontendAppConfig.departureHubUrl}/bad-request"
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual s"${frontendAppConfig.departureHubUrl}/bad-request"
       }
-    }
 
-    "must redirect to TechnicalDifficulties page when given any other error" in {
+    "must redirect to TechnicalDifficulties page when given any other error" in
+      forAll(Gen.choose(500, 599)) { serverErrorCode =>
+        beforeEach()
 
-      forAll(Gen.choose(500, 599)) {
-        serverErrorCode =>
-          beforeEach()
+        val result: Future[Result] = handler.onClientError(fakeRequest, serverErrorCode)
 
-          val result: Future[Result] = handler.onClientError(fakeRequest, serverErrorCode)
-
-          status(result) mustEqual SEE_OTHER
-          redirectLocation(result).value mustEqual frontendAppConfig.technicalDifficultiesUrl
+        status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value mustEqual frontendAppConfig.technicalDifficultiesUrl
       }
-    }
   }
 
   "onServerError" - {
     "when an application exception" - {
-      "must return the underlying result" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (message, url) =>
-            val redirect  = Redirect(url)
-            val exception = ApplicationException(redirect, message)
-            val result    = handler.onServerError(fakeRequest, exception)
-            redirectLocation(result).value mustEqual url
+      "must return the underlying result" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (message, url) =>
+          val redirect  = Redirect(url)
+          val exception = ApplicationException(redirect, message)
+          val result    = handler.onServerError(fakeRequest, exception)
+          redirectLocation(result).value mustEqual url
         }
-      }
     }
 
     "when any other exception" - {
-      "must redirect to internal server error page" in {
-        forAll(Gen.alphaNumStr) {
-          message =>
-            val exception = Exception(message)
-            val result    = handler.onServerError(fakeRequest, exception)
-            redirectLocation(result).value mustEqual s"${frontendAppConfig.departureHubUrl}/internal-server-error"
+      "must redirect to internal server error page" in
+        forAll(Gen.alphaNumStr) { message =>
+          val exception = Exception(message)
+          val result    = handler.onServerError(fakeRequest, exception)
+          redirectLocation(result).value mustEqual s"${frontendAppConfig.departureHubUrl}/internal-server-error"
         }
-      }
     }
   }
 
 }
+
 // scalastyle:on magic.number

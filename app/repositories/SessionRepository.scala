@@ -25,7 +25,7 @@ import scala.concurrent.Future
 
 @Singleton
 class SessionRepository @Inject() (
-  cacheConnector: CacheConnector
+    cacheConnector: CacheConnector
 ) {
 
   def get(lrn: LocalReferenceNumber)(implicit hc: HeaderCarrier): Future[UserAnswersResponse] =
@@ -33,4 +33,5 @@ class SessionRepository @Inject() (
 
   def set(userAnswers: UserAnswers)(implicit hc: HeaderCarrier): Future[Boolean] =
     cacheConnector.post(userAnswers)
+
 }

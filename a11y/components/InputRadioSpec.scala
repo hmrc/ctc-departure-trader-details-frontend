@@ -52,11 +52,18 @@ class InputRadioSpec extends A11ySpecBase {
 
       "radio with additionalHtml" in {
         val content = template.apply(title, lrn = lrn) {
-          component.apply(form("value"), RadioWithAdditionalHtml(title, caption, additionalHtml), hint, radioItems, inline)
+          component.apply(
+            form("value"),
+            RadioWithAdditionalHtml(title, caption, additionalHtml),
+            hint,
+            radioItems,
+            inline
+          )
         }
         content.toString() must passAccessibilityChecks
 
       }
     }
   }
+
 }

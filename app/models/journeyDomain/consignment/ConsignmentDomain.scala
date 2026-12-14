@@ -23,8 +23,8 @@ import pages.consignment.ApprovedOperatorPage
 import pages.external.{DeclarationTypePage, SecurityDetailsTypePage}
 
 case class ConsignmentDomain(
-  consignor: Option[ConsignmentConsignorDomain],
-  consignee: Option[ConsignmentConsigneeDomain]
+    consignor: Option[ConsignmentConsignorDomain],
+    consignee: Option[ConsignmentConsigneeDomain]
 ) extends JourneyDomainModel
 
 object ConsignmentDomain {
@@ -52,5 +52,7 @@ object ConsignmentDomain {
     }
   }
 
-  private def consigneeReader: Read[Option[ConsignmentConsigneeDomain]] = ConsignmentConsigneeDomain.userAnswersReader.toOption
+  private def consigneeReader: Read[Option[ConsignmentConsigneeDomain]] =
+    ConsignmentConsigneeDomain.userAnswersReader.toOption
+
 }

@@ -30,17 +30,16 @@ class TraderDetailsNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks 
   "Trader Details Navigator" - {
 
     "when answers complete" - {
-      "must redirect to check your answers" in {
-        forAll(arbitraryTraderDetailsAnswers(emptyUserAnswers), arbitrary[Mode]) {
-          (answers, mode) =>
-            val navigatorProvider = new TraderDetailsNavigatorProviderImpl()(mockFrontendAppConfig)
-            val navigator         = navigatorProvider.apply(mode)
+      "must redirect to check your answers" in
+        forAll(arbitraryTraderDetailsAnswers(emptyUserAnswers), arbitrary[Mode]) { (answers, mode) =>
+          val navigatorProvider = new TraderDetailsNavigatorProviderImpl()(mockFrontendAppConfig)
+          val navigator         = navigatorProvider.apply(mode)
 
-            navigator
-              .nextPage(answers, None)
-              .mustEqual(controllers.routes.CheckYourAnswersController.onPageLoad(answers.lrn))
+          navigator
+            .nextPage(answers, None)
+            .mustEqual(controllers.routes.CheckYourAnswersController.onPageLoad(answers.lrn))
         }
-      }
     }
   }
+
 }

@@ -148,4 +148,5 @@ class ActingAsRepresentativeControllerSpec extends SpecBase with AppWithDefaultM
 
     }
   }
+
 }

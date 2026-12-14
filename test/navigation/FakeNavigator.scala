@@ -25,6 +25,7 @@ class FakeNavigator(desiredRoute: Call) extends Navigator {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeTraderDetailsNavigator(desiredRoute: Call, mode: Mode)(implicit appConfig: FrontendAppConfig) extends TraderDetailsNavigator(mode) {
+class FakeTraderDetailsNavigator(desiredRoute: Call, mode: Mode)(implicit appConfig: FrontendAppConfig)
+    extends TraderDetailsNavigator(mode) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }

@@ -23,22 +23,24 @@ import models.journeyDomain.{TraderDetailsDomain, UserAnswersReader}
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class TraderDetailsNavigatorProviderImpl @Inject() (implicit appConfig: FrontendAppConfig) extends TraderDetailsNavigatorProvider {
+class TraderDetailsNavigatorProviderImpl @Inject() (implicit appConfig: FrontendAppConfig)
+    extends TraderDetailsNavigatorProvider {
 
   override def apply(mode: Mode): UserAnswersNavigator =
     new TraderDetailsNavigator(mode)
+
 }
 
 trait TraderDetailsNavigatorProvider {
   def apply(mode: Mode): UserAnswersNavigator
 }
 
-class TraderDetailsNavigator(override val mode: Mode)(implicit
-  override val appConfig: FrontendAppConfig
-) extends UserAnswersNavigator {
+class TraderDetailsNavigator(override val mode: Mode)(implicit override val appConfig: FrontendAppConfig)
+    extends UserAnswersNavigator {
 
   override type T = TraderDetailsDomain
 
-  implicit override val reader: UserAnswersReader[TraderDetailsDomain] =
+  override implicit val reader: UserAnswersReader[TraderDetailsDomain] =
     TraderDetailsDomain.userAnswersReader
+
 }

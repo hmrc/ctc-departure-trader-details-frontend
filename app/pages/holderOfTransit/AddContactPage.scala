@@ -38,4 +38,5 @@ case object AddContactPage extends QuestionPage[Boolean] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(controllers.holderOfTransit.routes.AddContactController.onPageLoad(userAnswers.lrn, mode))
+
 }

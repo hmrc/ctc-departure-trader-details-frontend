@@ -35,12 +35,14 @@ case object ApprovedOperatorPage extends QuestionPage[Boolean] {
   override def cleanup(value: Option[Boolean], userAnswers: UserAnswers): Try[UserAnswers] = {
     lazy val externalCleanup: UserAnswers => UserAnswers = _.remove(AuthorisationsAndLimitSection).remove(ItemsSection)
     (userAnswers.get(SecurityDetailsTypePage), value) match {
-      case (Some(NoSecurityDetails), Some(true)) => userAnswers.remove(TraderDetailsConsignorSection).map(externalCleanup)
-      case (_, Some(_))                          => Success(externalCleanup(userAnswers))
-      case _                                     => super.cleanup(value, userAnswers)
+      case (Some(NoSecurityDetails), Some(true)) =>
+        userAnswers.remove(TraderDetailsConsignorSection).map(externalCleanup)
+      case (_, Some(_)) => Success(externalCleanup(userAnswers))
+      case _            => super.cleanup(value, userAnswers)
     }
   }
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(controllers.consignment.routes.ApprovedOperatorController.onPageLoad(userAnswers.lrn, mode))
+
 }

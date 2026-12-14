@@ -30,7 +30,10 @@ object HolderOfTransitViewModel {
 
   class HolderOfTransitViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig): HolderOfTransitViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        mode: Mode
+    )(implicit messages: Messages, config: FrontendAppConfig): HolderOfTransitViewModel = {
       val helper = new HolderOfTransitCheckYourAnswersHelper(userAnswers, mode)
 
       val holderOfTransitSection = Section(
@@ -56,5 +59,7 @@ object HolderOfTransitViewModel {
 
       new HolderOfTransitViewModel(Seq(holderOfTransitSection, additionalContactSection))
     }
+
   }
+
 }

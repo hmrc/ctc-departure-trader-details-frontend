@@ -44,4 +44,5 @@ case object EoriYesNoPage extends QuestionPage[Boolean] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(controllers.consignment.consignor.routes.EoriYesNoController.onPageLoad(userAnswers.lrn, mode))
+
 }

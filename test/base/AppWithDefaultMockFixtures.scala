@@ -28,7 +28,7 @@ import org.scalatestplus.play.guice.{GuiceFakeApplicationFactory, GuiceOneAppPer
 import play.api.Application
 import play.api.i18n.{Messages, MessagesApi}
 import play.api.inject.guice.GuiceApplicationBuilder
-import play.api.inject.{bind, Injector}
+import play.api.inject.{Injector, bind}
 import play.api.mvc.Call
 import play.test.Helpers.fakeRequest
 import repositories.SessionRepository
@@ -36,7 +36,11 @@ import services.CountriesService
 
 import scala.concurrent.Future
 
-trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerSuite with GuiceFakeApplicationFactory with MockitoSugar {
+trait AppWithDefaultMockFixtures
+    extends BeforeAndAfterEach
+    with GuiceOneAppPerSuite
+    with GuiceFakeApplicationFactory
+    with MockitoSugar {
   self: TestSuite & SpecBase =>
 
   override def beforeEach(): Unit = {
@@ -48,11 +52,11 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
   }
 
   final val mockSessionRepository: SessionRepository                             = mock[SessionRepository]
-  final private val mockDataRetrievalActionProvider: DataRetrievalActionProvider = mock[DataRetrievalActionProvider]
-  final private val mockLockActionProvider: LockActionProvider                   = mock[LockActionProvider]
+  private final val mockDataRetrievalActionProvider: DataRetrievalActionProvider = mock[DataRetrievalActionProvider]
+  private final val mockLockActionProvider: LockActionProvider                   = mock[LockActionProvider]
   final val mockCountriesService: CountriesService                               = mock[CountriesService]
 
-  final override def fakeApplication(): Application =
+  override final def fakeApplication(): Application =
     guiceApplicationBuilder()
       .build()
 
@@ -90,4 +94,5 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
 
   protected def guiceApplicationBuilder(): GuiceApplicationBuilder =
     defaultApplicationBuilder()
+
 }

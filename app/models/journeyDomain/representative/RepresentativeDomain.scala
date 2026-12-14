@@ -21,8 +21,8 @@ import models.journeyDomain.*
 import pages.representative.{AddDetailsPage, EoriPage}
 
 case class RepresentativeDomain(
-  eori: EoriNumber,
-  representativeDetails: Option[RepresentativeDetailsDomain]
+    eori: EoriNumber,
+    representativeDetails: Option[RepresentativeDetailsDomain]
 ) extends JourneyDomainModel
 
 object RepresentativeDomain {
@@ -32,4 +32,5 @@ object RepresentativeDomain {
       EoriPage.reader.apply(_: Pages).map(_.to(EoriNumber(_))),
       AddDetailsPage.filterOptionalDependent(identity)(RepresentativeDetailsDomain.userAnswersReader)
     ).map(RepresentativeDomain.apply)
+
 }

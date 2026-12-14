@@ -20,8 +20,8 @@ import models.journeyDomain.*
 import pages.representative.{NamePage, TelephoneNumberPage}
 
 case class RepresentativeDetailsDomain(
-  name: String,
-  telephoneNumber: String
+    name: String,
+    telephoneNumber: String
 ) extends JourneyDomainModel
 
 object RepresentativeDetailsDomain {
@@ -33,4 +33,5 @@ object RepresentativeDetailsDomain {
         TelephoneNumberPage.reader
       )
     ).map(RepresentativeDetailsDomain.apply)
+
 }

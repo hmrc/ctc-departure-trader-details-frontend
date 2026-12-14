@@ -29,17 +29,17 @@ class EoriYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "traderDetails.consignment.consignor.eoriYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Trader details - Consignor")
+  behave.like(pageWithSectionCaption("Trader details - Consignor"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithContent("p", "The consignor is the person or organisation sending the goods.")
+  behave.like(pageWithContent("p", "The consignor is the person or organisation sending the goods."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

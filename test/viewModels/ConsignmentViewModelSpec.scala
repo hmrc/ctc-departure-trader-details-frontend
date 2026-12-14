@@ -25,7 +25,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.traderDetails.ConsignmentViewModel.ConsignmentViewModelProvider
 
-class ConsignmentViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class ConsignmentViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "apply" - {
     "when user answers empty" - {
@@ -94,4 +98,5 @@ class ConsignmentViewModelSpec extends SpecBase with AppWithDefaultMockFixtures 
       }
     }
   }
+
 }

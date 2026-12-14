@@ -29,25 +29,29 @@ class EoriYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "traderDetails.holderOfTransit.eoriYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Trader details - Transit holder")
+  behave.like(pageWithSectionCaption("Trader details - Transit holder"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "EORI number stands for Economic Operators Registration and Identification number. It is a unique reference used to identify a business or individual that trades internationally in the EU."
+  behave.like(
+    pageWithContent(
+      "p",
+      "EORI number stands for Economic Operators Registration and Identification number. It is a unique reference used to identify a business or individual that trades internationally in the EU."
+    )
   )
 
-  behave like pageWithContent(
-    "p",
-    "The transit holder is the person responsible for the transit procedure. They can submit the declaration themselves or a third party can do it on their behalf."
+  behave.like(
+    pageWithContent(
+      "p",
+      "The transit holder is the person responsible for the transit procedure. They can submit the declaration themselves or a third party can do it on their behalf."
+    )
   )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

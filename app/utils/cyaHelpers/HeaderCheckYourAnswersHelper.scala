@@ -22,8 +22,10 @@ import pages.consignment.*
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.Aliases.SummaryListRow
 
-class HeaderCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig)
-    extends AnswersHelper(userAnswers, mode) {
+class HeaderCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
+) extends AnswersHelper(userAnswers, mode) {
 
   def approvedOperator: Option[SummaryListRow] = getAnswerAndBuildRow[Boolean](
     page = ApprovedOperatorPage,
@@ -31,4 +33,5 @@ class HeaderCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implici
     prefix = "traderDetails.consignment.approvedOperator",
     id = Some("change-has-reduced-data-set")
   )
+
 }

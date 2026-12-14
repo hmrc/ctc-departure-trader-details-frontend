@@ -21,24 +21,27 @@ import generators.Generators
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.traderDetails.TraderDetailsViewModel.TraderDetailsViewModelProvider
 
-class TraderDetailsViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class TraderDetailsViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "apply" - {
-    "must return all sections" in {
-      forAll(arbitraryTraderDetailsAnswers(emptyUserAnswers)) {
-        answers =>
-          val viewModelProvider = app.injector.instanceOf[TraderDetailsViewModelProvider]
-          val sections          = viewModelProvider.apply(answers).sections
+    "must return all sections" in
+      forAll(arbitraryTraderDetailsAnswers(emptyUserAnswers)) { answers =>
+        val viewModelProvider = app.injector.instanceOf[TraderDetailsViewModelProvider]
+        val sections          = viewModelProvider.apply(answers).sections
 
-          sections.size mustEqual 7
-          sections.head.sectionTitle must not be defined
-          sections(1).sectionTitle.get mustEqual "Transit holder"
-          sections(2).sectionTitle.get mustEqual "Additional contact"
-          sections(3).sectionTitle.get mustEqual "Representative"
-          sections(4).sectionTitle.get mustEqual "Consignor"
-          sections(5).sectionTitle.get mustEqual "Consignor contact"
-          sections(6).sectionTitle.get mustEqual "Consignee"
+        sections.size mustEqual 7
+        sections.head.sectionTitle must not be defined
+        sections(1).sectionTitle.get mustEqual "Transit holder"
+        sections(2).sectionTitle.get mustEqual "Additional contact"
+        sections(3).sectionTitle.get mustEqual "Representative"
+        sections(4).sectionTitle.get mustEqual "Consignor"
+        sections(5).sectionTitle.get mustEqual "Consignor contact"
+        sections(6).sectionTitle.get mustEqual "Consignee"
       }
-    }
   }
+
 }

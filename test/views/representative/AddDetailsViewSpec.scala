@@ -29,19 +29,19 @@ class AddDetailsViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "traderDetails.representative.addDetails"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Trader details - Representative")
+  behave.like(pageWithSectionCaption("Trader details - Representative"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This includes your name and phone number for if Customs have any queries.")
+  behave.like(pageWithContent("p", "This includes your name and phone number for if Customs have any queries."))
 
-  behave like pageWithHint("Adding your details is optional.")
+  behave.like(pageWithHint("Adding your details is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

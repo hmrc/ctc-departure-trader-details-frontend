@@ -30,7 +30,10 @@ object HeaderViewModel {
 
   class HeaderViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig): HeaderViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        mode: Mode
+    )(implicit messages: Messages, config: FrontendAppConfig): HeaderViewModel = {
       val helper = new HeaderCheckYourAnswersHelper(userAnswers, mode)
 
       val headerSection = Section(
@@ -41,5 +44,7 @@ object HeaderViewModel {
 
       new HeaderViewModel(Seq(headerSection))
     }
+
   }
+
 }

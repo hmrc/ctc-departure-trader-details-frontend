@@ -36,15 +36,14 @@ object ConsignmentConsigneeDomain {
   object ConsigneeWithEori {
 
     implicit val userAnswersReader: Read[ConsignmentConsigneeDomain] =
-      EoriNumberPage.reader.to {
-        eori => Read.apply(ConsigneeWithEori(EoriNumber(eori)))
-      }
+      EoriNumberPage.reader.to(eori => Read.apply(ConsigneeWithEori(EoriNumber(eori))))
+
   }
 
   case class ConsigneeWithoutEori(
-    name: String,
-    country: Country,
-    address: DynamicAddress
+      name: String,
+      country: Country,
+      address: DynamicAddress
   ) extends ConsignmentConsigneeDomain
 
   object ConsigneeWithoutEori {
@@ -55,5 +54,7 @@ object ConsignmentConsigneeDomain {
         CountryPage.reader,
         AddressPage.reader
       ).map(ConsigneeWithoutEori.apply)
+
   }
+
 }

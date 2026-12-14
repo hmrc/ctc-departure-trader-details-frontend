@@ -27,19 +27,18 @@ import viewModels.traderDetails.TraderDetailsViewModel.TraderDetailsViewModelPro
 import views.html.CheckYourAnswersView
 
 class CheckYourAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: CheckYourAnswersView,
-  viewModelProvider: TraderDetailsViewModelProvider
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: CheckYourAnswersView,
+    viewModelProvider: TraderDetailsViewModelProvider
 )(implicit config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      val sections = viewModelProvider.apply(request.userAnswers).sections
-      Ok(view(lrn, sections))
+  def onPageLoad(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) { implicit request =>
+    val sections = viewModelProvider.apply(request.userAnswers).sections
+    Ok(view(lrn, sections))
   }
 
   def onSubmit(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) {

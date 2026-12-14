@@ -29,4 +29,5 @@ object Section {
 
   def apply(sectionTitle: String, rows: Seq[SummaryListRow], addAnotherLink: Link): Section =
     new Section(Some(sectionTitle), rows, Some(addAnotherLink))
+
 }

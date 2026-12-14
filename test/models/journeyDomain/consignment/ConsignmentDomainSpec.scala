@@ -241,4 +241,5 @@ class ConsignmentDomainSpec extends SpecBase with UserAnswersSpecHelper with Gen
       }
     }
   }
+
 }

@@ -56,4 +56,5 @@ class HeaderViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with 
       }
     }
   }
+
 }

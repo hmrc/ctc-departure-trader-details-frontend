@@ -23,8 +23,10 @@ import pages.representative.*
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.Aliases.SummaryListRow
 
-class RepresentativeCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig)
-    extends AnswersHelper(userAnswers, mode) {
+class RepresentativeCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
+) extends AnswersHelper(userAnswers, mode) {
 
   override val showChangeLink: Boolean = userAnswers.status != SubmissionState.Amendment
 
@@ -62,4 +64,5 @@ class RepresentativeCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)
     prefix = "traderDetails.representative.telephoneNumber",
     id = Some("change-representative-phone-number")
   )
+
 }

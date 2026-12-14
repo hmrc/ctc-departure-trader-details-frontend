@@ -28,4 +28,5 @@ class TirIdentificationPageSpec extends PageBehaviours {
 
     beRemovable[String](TirIdentificationPage)
   }
+
 }

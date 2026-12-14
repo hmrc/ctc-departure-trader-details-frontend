@@ -175,15 +175,15 @@ class ConsignmentConsigneeDomainSpec extends SpecBase with UserAnswersSpecHelper
           .unsafeSetVal(CountryPage)(country)
           .unsafeSetVal(AddressPage)(address)
 
-        forAll(mandatoryPages) {
-          mandatoryPage =>
-            val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
+        forAll(mandatoryPages) { mandatoryPage =>
+          val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
 
-            val result = ConsigneeWithoutEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
+          val result = ConsigneeWithoutEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
 
-            result.left.value.page mustEqual mandatoryPage
+          result.left.value.page mustEqual mandatoryPage
         }
       }
     }
   }
+
 }

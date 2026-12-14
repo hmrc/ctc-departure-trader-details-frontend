@@ -150,4 +150,5 @@ class ApprovedOperatorControllerSpec extends SpecBase with AppWithDefaultMockFix
 
     }
   }
+
 }

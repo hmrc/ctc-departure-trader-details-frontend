@@ -63,17 +63,26 @@ class InputSelectSpec extends A11ySpecBase {
 
       "select with additional html" in {
         val content = template.apply(title, lrn = lrn) {
-          component.apply(preparedForm(field), SelectWithAdditionalHtml(title, caption, additionalHtml), placeholder, selectItems, hint)
+          component.apply(
+            preparedForm(field),
+            SelectWithAdditionalHtml(title, caption, additionalHtml),
+            placeholder,
+            selectItems,
+            hint
+          )
         }
         content.toString() must passAccessibilityChecks
       }
 
       "address country select" in {
         val content = template.apply(title, lrn = lrn) {
-          component.apply(preparedForm(field), AddressCountrySelect(label), placeholder, selectItems, hint).withHeading(title)
+          component
+            .apply(preparedForm(field), AddressCountrySelect(label), placeholder, selectItems, hint)
+            .withHeading(title)
         }
         content.toString() must passAccessibilityChecks
       }
     }
   }
+
 }

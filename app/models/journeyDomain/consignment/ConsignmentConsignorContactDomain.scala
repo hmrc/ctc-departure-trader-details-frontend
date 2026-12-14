@@ -20,8 +20,8 @@ import models.journeyDomain.*
 import pages.consignment.consignor.contact.{NamePage, TelephoneNumberPage}
 
 case class ConsignmentConsignorContactDomain(
-  name: String,
-  telephoneNumber: String
+    name: String,
+    telephoneNumber: String
 ) extends JourneyDomainModel
 
 object ConsignmentConsignorContactDomain {
@@ -33,4 +33,5 @@ object ConsignmentConsignorContactDomain {
         TelephoneNumberPage.reader
       )
     ).map(ConsignmentConsignorContactDomain.apply)
+
 }

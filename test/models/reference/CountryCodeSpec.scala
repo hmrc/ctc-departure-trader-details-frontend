@@ -29,35 +29,30 @@ class CountryCodeSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   "CountryCode" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr) {
-        code =>
-          val countryCode = CountryCode(code)
-          Json.toJson(countryCode) mustEqual JsString(code)
+    "must serialise" in
+      forAll(Gen.alphaNumStr) { code =>
+        val countryCode = CountryCode(code)
+        Json.toJson(countryCode) mustEqual JsString(code)
       }
-    }
 
     "must deserialise" - {
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr) {
-          code =>
-            val countryCode = CountryCode(code)
-            JsString(code).as[CountryCode] mustEqual countryCode
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr) { code =>
+          val countryCode = CountryCode(code)
+          JsString(code).as[CountryCode] mustEqual countryCode
         }
-      }
     }
 
-    "when reading from reference data" - {
-      forAll(Gen.alphaNumStr) {
-        code =>
-          Json
-            .parse(s"""
+    "when reading from reference data" -
+      forAll(Gen.alphaNumStr) { code =>
+        Json
+          .parse(s"""
                     |{
                     |  "key": "$code"
                     |}
                     |""".stripMargin)
-            .as[CountryCode](CountryCode.reads()) mustEqual CountryCode(code)
+          .as[CountryCode](CountryCode.reads()) mustEqual CountryCode(code)
       }
-    }
   }
+
 }

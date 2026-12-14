@@ -31,34 +31,31 @@ class AddDetailsPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must clean up name and telephone pages" in {
-          forAll(arbitrary[String], arbitrary[String]) {
-            (name, telephone) =>
-              val preChange = emptyUserAnswers
-                .setValue(AddDetailsPage, true)
-                .setValue(NamePage, name)
-                .setValue(TelephoneNumberPage, telephone)
-              val postChange = preChange.setValue(AddDetailsPage, false)
+        "must clean up name and telephone pages" in
+          forAll(arbitrary[String], arbitrary[String]) { (name, telephone) =>
+            val preChange = emptyUserAnswers
+              .setValue(AddDetailsPage, true)
+              .setValue(NamePage, name)
+              .setValue(TelephoneNumberPage, telephone)
+            val postChange = preChange.setValue(AddDetailsPage, false)
 
-              postChange.get(NamePage) mustNot be(defined)
-              postChange.get(TelephoneNumberPage) mustNot be(defined)
+            postChange.get(NamePage) mustNot be(defined)
+            postChange.get(TelephoneNumberPage) mustNot be(defined)
           }
-        }
       }
 
       "when YES selected" - {
-        "must do nothing" in {
-          forAll(arbitrary[String], arbitrary[String]) {
-            (name, telephone) =>
-              val preChange = emptyUserAnswers
-                .setValue(NamePage, name)
-                .setValue(TelephoneNumberPage, telephone)
-              val postChange = preChange.setValue(AddDetailsPage, true)
+        "must do nothing" in
+          forAll(arbitrary[String], arbitrary[String]) { (name, telephone) =>
+            val preChange = emptyUserAnswers
+              .setValue(NamePage, name)
+              .setValue(TelephoneNumberPage, telephone)
+            val postChange = preChange.setValue(AddDetailsPage, true)
 
-              postChange.get(NamePage) must be(defined)
+            postChange.get(NamePage) must be(defined)
           }
-        }
       }
     }
   }
+
 }

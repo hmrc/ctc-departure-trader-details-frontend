@@ -64,4 +64,5 @@ class InputYesNoSpec extends A11ySpecBase {
       }
     }
   }
+
 }

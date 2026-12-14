@@ -33,7 +33,13 @@ import uk.gov.hmrc.scalatestaccessibilitylinter.AccessibilityMatchers
 
 import scala.collection.immutable
 
-trait A11ySpecBase extends AnyWordSpec with Matchers with GuiceOneAppPerSuite with AccessibilityMatchers with OptionValues with Generators {
+trait A11ySpecBase
+    extends AnyWordSpec
+    with Matchers
+    with GuiceOneAppPerSuite
+    with AccessibilityMatchers
+    with OptionValues
+    with Generators {
 
   val lrn: LocalReferenceNumber = arbitrary[LocalReferenceNumber].sample.value
 
@@ -59,5 +65,7 @@ trait A11ySpecBase extends AnyWordSpec with Matchers with GuiceOneAppPerSuite wi
         Html(html.toString())
       )
     )
+
   }
+
 }

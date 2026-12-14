@@ -31,34 +31,31 @@ class AddContactPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must clean up contact pages" in {
-          forAll(arbitrary[String], arbitrary[String]) {
-            (name, phoneNumber) =>
-              val preChange = emptyUserAnswers
-                .setValue(contact.NamePage, name)
-                .setValue(contact.TelephoneNumberPage, phoneNumber)
-              val postChange = preChange.setValue(AddContactPage, false)
+        "must clean up contact pages" in
+          forAll(arbitrary[String], arbitrary[String]) { (name, phoneNumber) =>
+            val preChange = emptyUserAnswers
+              .setValue(contact.NamePage, name)
+              .setValue(contact.TelephoneNumberPage, phoneNumber)
+            val postChange = preChange.setValue(AddContactPage, false)
 
-              postChange.get(contact.NamePage) mustNot be(defined)
-              postChange.get(contact.TelephoneNumberPage) mustNot be(defined)
+            postChange.get(contact.NamePage) mustNot be(defined)
+            postChange.get(contact.TelephoneNumberPage) mustNot be(defined)
           }
-        }
       }
 
       "when YES selected" - {
-        "must do nothing" in {
-          forAll(arbitrary[String], arbitrary[String]) {
-            (name, phoneNumber) =>
-              val preChange = emptyUserAnswers
-                .setValue(contact.NamePage, name)
-                .setValue(contact.TelephoneNumberPage, phoneNumber)
-              val postChange = preChange.setValue(AddContactPage, true)
+        "must do nothing" in
+          forAll(arbitrary[String], arbitrary[String]) { (name, phoneNumber) =>
+            val preChange = emptyUserAnswers
+              .setValue(contact.NamePage, name)
+              .setValue(contact.TelephoneNumberPage, phoneNumber)
+            val postChange = preChange.setValue(AddContactPage, true)
 
-              postChange.get(contact.NamePage) must be(defined)
-              postChange.get(contact.TelephoneNumberPage) must be(defined)
+            postChange.get(contact.NamePage) must be(defined)
+            postChange.get(contact.TelephoneNumberPage) must be(defined)
           }
-        }
       }
     }
   }
+
 }

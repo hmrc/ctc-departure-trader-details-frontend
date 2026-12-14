@@ -83,4 +83,5 @@ class AdditionalContactDomainSpec extends SpecBase with UserAnswersSpecHelper wi
       }
     }
   }
+
 }
