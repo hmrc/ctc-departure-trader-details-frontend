@@ -37,15 +37,15 @@ class AddressViewSpec extends DynamicAddressViewBehaviours with Generators {
 
   override val prefix: String = "traderDetails.consignment.consignor.address"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Trader details - Consignor")
+  behave.like(pageWithSectionCaption("Trader details - Consignor"))
 
-  behave like pageWithHeading(name)
+  behave.like(pageWithHeading(name))
 
-  behave like pageWithAddressInput()
+  behave.like(pageWithAddressInput())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

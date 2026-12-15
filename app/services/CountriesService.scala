@@ -36,4 +36,5 @@ class CountriesService @Inject() (referenceDataConnector: ReferenceDataConnector
     referenceDataConnector
       .getCountriesWithoutZipCountry(country.code.code)
       .map(_.isDefined)
+
 }

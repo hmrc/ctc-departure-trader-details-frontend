@@ -84,4 +84,5 @@ class RepresentativeDetailsDomainSpec extends SpecBase with UserAnswersSpecHelpe
       }
     }
   }
+
 }

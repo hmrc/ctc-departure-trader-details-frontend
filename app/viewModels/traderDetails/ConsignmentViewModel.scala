@@ -30,7 +30,10 @@ object ConsignmentViewModel {
 
   class ConsignmentViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig): ConsignmentViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        mode: Mode
+    )(implicit messages: Messages, config: FrontendAppConfig): ConsignmentViewModel = {
       val helper = new ConsignmentCheckYourAnswersHelper(userAnswers, mode)
 
       val consignorSection = Section(
@@ -66,5 +69,7 @@ object ConsignmentViewModel {
 
       new ConsignmentViewModel(Seq(consignorSection, consignorContactSection, consigneeSection))
     }
+
   }
+
 }

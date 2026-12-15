@@ -33,20 +33,19 @@ object TraderDetailsDomain {
 
   implicit val userAnswersReader: UserAnswersReader[TraderDetailsDomain] =
     UserAnswersReader
-      .success {
-        (userAnswers: UserAnswers) => userAnswers.status
-      }
+      .success((userAnswers: UserAnswers) => userAnswers.status)
       .to {
         case SubmissionState.Amendment => TraderDetailsDomainAmending.userAnswersParser
         case _                         => TraderDetailsDomainDefault.userAnswersParser
       }
       .apply(Nil)
+
 }
 
 case class TraderDetailsDomainDefault(
-  holderOfTransit: HolderOfTransitDomain,
-  representative: Option[RepresentativeDomain],
-  consignment: ConsignmentDomain
+    holderOfTransit: HolderOfTransitDomain,
+    representative: Option[RepresentativeDomain],
+    consignment: ConsignmentDomain
 ) extends TraderDetailsDomain
 
 object TraderDetailsDomainDefault {
@@ -57,14 +56,16 @@ object TraderDetailsDomainDefault {
       ActingAsRepresentativePage.filterOptionalDependent(identity)(RepresentativeDomain.userAnswersReader),
       ConsignmentDomain.userAnswersReader
     ).map(TraderDetailsDomainDefault.apply)
+
 }
 
 case class TraderDetailsDomainAmending(
-  consignment: ConsignmentDomain
+    consignment: ConsignmentDomain
 ) extends TraderDetailsDomain
 
 object TraderDetailsDomainAmending {
 
   implicit val userAnswersParser: Read[TraderDetailsDomain] =
     ConsignmentDomain.userAnswersReader.map(TraderDetailsDomainAmending.apply)
+
 }

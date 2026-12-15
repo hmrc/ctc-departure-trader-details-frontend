@@ -28,8 +28,7 @@ trait UserAnswersEntryGenerators {
   self: Generators =>
 
   def generateAnswer: PartialFunction[Gettable[?], Gen[JsValue]] =
-    generateExternalAnswer orElse
-      generateTraderDetailsAnswer
+    generateExternalAnswer.orElse(generateTraderDetailsAnswer)
 
   private def generateExternalAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.external.*
@@ -41,12 +40,8 @@ trait UserAnswersEntryGenerators {
 
   private def generateTraderDetailsAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.*
-    {
-      generateHolderOfTransitAnswer orElse
-        generateRepresentativeAnswer orElse
-        generateConsignmentAnswer orElse {
-          case ActingAsRepresentativePage => arbitrary[Boolean].map(JsBoolean)
-        }
+    generateHolderOfTransitAnswer.orElse(generateRepresentativeAnswer).orElse(generateConsignmentAnswer).orElse {
+      case ActingAsRepresentativePage => arbitrary[Boolean].map(JsBoolean)
     }
   }
 
@@ -77,11 +72,8 @@ trait UserAnswersEntryGenerators {
 
   private def generateConsignmentAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.consignment.*
-    {
-      generateConsignorAnswer orElse
-        generateConsigneeAnswer orElse {
-          case ApprovedOperatorPage => arbitrary[Boolean].map(JsBoolean)
-        }
+    generateConsignorAnswer.orElse(generateConsigneeAnswer).orElse { case ApprovedOperatorPage =>
+      arbitrary[Boolean].map(JsBoolean)
     }
   }
 
@@ -111,4 +103,5 @@ trait UserAnswersEntryGenerators {
   }
 
 }
+
 // scalastyle:on number.of.methods

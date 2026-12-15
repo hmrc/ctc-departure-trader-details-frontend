@@ -34,10 +34,10 @@ import scala.concurrent.Future
 
 class TelephoneNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private val formProvider                     = new TelephoneNumberFormProvider()
-  private val contactName                      = "Test Contact Name"
-  private val form                             = formProvider("traderDetails.consignment.consignor.contact.telephoneNumber", contactName)
-  private val mode                             = NormalMode
+  private val formProvider = new TelephoneNumberFormProvider()
+  private val contactName  = "Test Contact Name"
+  private val form         = formProvider("traderDetails.consignment.consignor.contact.telephoneNumber", contactName)
+  private val mode         = NormalMode
   private lazy val contactTelephoneNumberRoute = routes.TelephoneNumberController.onPageLoad(lrn, mode).url
 
   private val validAnswer: String = "+123123"
@@ -153,4 +153,5 @@ class TelephoneNumberControllerSpec extends SpecBase with AppWithDefaultMockFixt
 
     }
   }
+
 }

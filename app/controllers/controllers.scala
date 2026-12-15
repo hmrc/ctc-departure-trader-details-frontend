@@ -41,44 +41,49 @@ package object controllers {
   implicit class SettableOps[A](page: QuestionPage[A]) {
 
     def writeToUserAnswers(value: A)(implicit format: Format[A]): UserAnswersWriter[Write[A]] =
-      ReaderT[EitherType, UserAnswers, Write[A]](
-        userAnswers =>
-          userAnswers.set[A](page, value) match {
-            case Success(userAnswers) => Right((page, userAnswers))
-            case Failure(exception)   => Left(WriterError(page, Some(s"Failed to write $value to page ${page.path} with exception: ${exception.toString}")))
-          }
+      ReaderT[EitherType, UserAnswers, Write[A]](userAnswers =>
+        userAnswers.set[A](page, value) match {
+          case Success(userAnswers) => Right((page, userAnswers))
+          case Failure(exception) =>
+            Left(
+              WriterError(
+                page,
+                Some(s"Failed to write $value to page ${page.path} with exception: ${exception.toString}")
+              )
+            )
+        }
       )
 
     def removeFromUserAnswers(): UserAnswersWriter[Write[A]] =
-      ReaderT[EitherType, UserAnswers, Write[A]] {
-        userAnswers =>
-          userAnswers.remove(page) match {
-            case Success(value)     => Right((page, value))
-            case Failure(exception) => Left(WriterError(page, Some(s"Failed to remove ${page.path} with exception: ${exception.toString}")))
-          }
+      ReaderT[EitherType, UserAnswers, Write[A]] { userAnswers =>
+        userAnswers.remove(page) match {
+          case Success(value) => Right((page, value))
+          case Failure(exception) =>
+            Left(WriterError(page, Some(s"Failed to remove ${page.path} with exception: ${exception.toString}")))
+        }
       }
+
   }
 
   implicit class SettableOpsRunner[A](userAnswersWriter: UserAnswersWriter[Write[A]]) {
 
     def updateTask(): UserAnswersWriter[Write[A]] =
-      userAnswersWriter.flatMapF {
-        case (page, userAnswers) =>
-          page.path.path.headOption.map(_.toJsonString) match {
-            case Some(section) =>
-              val status = TraderDetailsDomain.userAnswersReader.run(userAnswers) match {
-                case Left(_)  => InProgress
-                case Right(_) => userAnswers.status.taskStatus
-              }
-              Right((page, userAnswers.updateTask(section, status)))
-            case None =>
-              Left(WriterError(page, Some(s"Failed to find section in JSON path ${page.path}")))
-          }
+      userAnswersWriter.flatMapF { case (page, userAnswers) =>
+        page.path.path.headOption.map(_.toJsonString) match {
+          case Some(section) =>
+            val status = TraderDetailsDomain.userAnswersReader.run(userAnswers) match {
+              case Left(_)  => InProgress
+              case Right(_) => userAnswers.status.taskStatus
+            }
+            Right((page, userAnswers.updateTask(section, status)))
+          case None =>
+            Left(WriterError(page, Some(s"Failed to find section in JSON path ${page.path}")))
+        }
       }
 
     def writeToSession(
-      userAnswers: UserAnswers,
-      sessionRepository: SessionRepository
+        userAnswers: UserAnswers,
+        sessionRepository: SessionRepository
     )(implicit executionContext: ExecutionContext, hc: HeaderCarrier): Future[Write[A]] =
       userAnswersWriter.run(userAnswers) match {
         case Left(opsError) => Future.failed(new Exception(s"${opsError.toString}"))
@@ -91,47 +96,45 @@ package object controllers {
             }
       }
 
-    def writeToSession(sessionRepository: SessionRepository)(implicit
-      dataRequest: MandatoryDataRequest[?],
-      ex: ExecutionContext,
-      hc: HeaderCarrier
-    ): Future[Write[A]] = writeToSession(dataRequest.userAnswers, sessionRepository)
+    def writeToSession(
+        sessionRepository: SessionRepository
+    )(implicit dataRequest: MandatoryDataRequest[?], ex: ExecutionContext, hc: HeaderCarrier): Future[Write[A]] =
+      writeToSession(dataRequest.userAnswers, sessionRepository)
+
   }
 
   implicit class NavigatorOps[A](write: Future[Write[A]]) {
 
     def navigateWith(navigator: UserAnswersNavigator)(implicit executionContext: ExecutionContext): Future[Result] =
-      navigate {
-        case (page, userAnswers) => navigator.nextPage(userAnswers, Some(page))
-      }
+      navigate { case (page, userAnswers) => navigator.nextPage(userAnswers, Some(page)) }
 
     def navigateTo(call: Call)(implicit executionContext: ExecutionContext): Future[Result] =
-      navigate {
-        _ => call
-      }
+      navigate(_ => call)
 
-    def getNextPage(navigator: UserAnswersNavigator)(implicit executionContext: ExecutionContext, frontendAppConfig: FrontendAppConfig): Future[Call] =
-      write.map {
-        case (page, userAnswers) =>
-          val call = navigator.nextPage(userAnswers, Some(page))
-          val url  = frontendAppConfig.absoluteURL(call.url)
-          call.copy(url = url)
+    def getNextPage(
+        navigator: UserAnswersNavigator
+    )(implicit executionContext: ExecutionContext, frontendAppConfig: FrontendAppConfig): Future[Call] =
+      write.map { case (page, userAnswers) =>
+        val call = navigator.nextPage(userAnswers, Some(page))
+        val url  = frontendAppConfig.absoluteURL(call.url)
+        call.copy(url = url)
       }
 
     private def navigate(result: Write[A] => Call)(implicit executionContext: ExecutionContext): Future[Result] =
-      write.map {
-        w => Redirect(result(w))
-      }
+      write.map(w => Redirect(result(w)))
+
   }
 
   implicit class UpdateOps(call: Future[Call]) {
 
-    private def updateTask(frontendUrl: String, lrn: LocalReferenceNumber)(implicit ex: ExecutionContext): Future[Call] =
-      call.map {
-        x => x.copy(url = s"$frontendUrl/$lrn/update-task?continue=${x.url}")
-      }
+    private def updateTask(frontendUrl: String, lrn: LocalReferenceNumber)(
+        implicit ex: ExecutionContext
+    ): Future[Call] =
+      call.map(x => x.copy(url = s"$frontendUrl/$lrn/update-task?continue=${x.url}"))
 
-    def updateTransportDetails(lrn: LocalReferenceNumber)(implicit ex: ExecutionContext, config: FrontendAppConfig): Future[Call] =
+    def updateTransportDetails(
+        lrn: LocalReferenceNumber
+    )(implicit ex: ExecutionContext, config: FrontendAppConfig): Future[Call] =
       updateTask(config.transportDetailsUrl, lrn)
 
     def updateItems(lrn: LocalReferenceNumber)(implicit ex: ExecutionContext, config: FrontendAppConfig): Future[Call] =
@@ -139,5 +142,7 @@ package object controllers {
 
     def navigate()(implicit executionContext: ExecutionContext): Future[Result] =
       call.map(Redirect)
+
   }
+
 }

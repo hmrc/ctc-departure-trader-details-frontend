@@ -23,8 +23,10 @@ import pages.consignment.*
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.Aliases.SummaryListRow
 
-class ConsignmentCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig)
-    extends AnswersHelper(userAnswers, mode) {
+class ConsignmentCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
+) extends AnswersHelper(userAnswers, mode) {
 
   def consignorEoriYesNo: Option[SummaryListRow] = getAnswerAndBuildRow[Boolean](
     page = consignor.EoriYesNoPage,
@@ -116,4 +118,5 @@ class ConsignmentCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(im
     prefix = "traderDetails.consignment.consignee.address",
     id = Some("change-consignee-address")
   )
+
 }

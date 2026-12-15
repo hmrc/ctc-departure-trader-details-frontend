@@ -231,13 +231,12 @@ class HolderOfTransitDomainSpec extends SpecBase with UserAnswersSpecHelper with
           .unsafeSetVal(contact.TelephoneNumberPage)(contactPhone)
           .unsafeSetVal(TirIdentificationPage)(tirNumber)
 
-        forAll(mandatoryPages) {
-          mandatoryPage =>
-            val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
+        forAll(mandatoryPages) { mandatoryPage =>
+          val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
 
-            val result = HolderOfTransitWithEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
+          val result = HolderOfTransitWithEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
 
-            result.left.value.page mustEqual mandatoryPage
+          result.left.value.page mustEqual mandatoryPage
         }
       }
 
@@ -432,13 +431,12 @@ class HolderOfTransitDomainSpec extends SpecBase with UserAnswersSpecHelper with
           .unsafeSetVal(AddContactPage)(false)
           .unsafeSetVal(TirIdentificationPage)(tirNumber)
 
-        forAll(mandatoryPages) {
-          mandatoryPage =>
-            val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
+        forAll(mandatoryPages) { mandatoryPage =>
+          val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
 
-            val result = HolderOfTransitWithoutEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
+          val result = HolderOfTransitWithoutEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
 
-            result.left.value.page mustEqual mandatoryPage
+          result.left.value.page mustEqual mandatoryPage
         }
       }
 
@@ -499,4 +497,5 @@ class HolderOfTransitDomainSpec extends SpecBase with UserAnswersSpecHelper with
       }
     }
   }
+
 }

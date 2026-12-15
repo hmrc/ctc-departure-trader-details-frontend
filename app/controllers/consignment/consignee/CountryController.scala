@@ -34,15 +34,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CountryController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: TraderDetailsNavigatorProvider,
-  actions: Actions,
-  formProvider: CountryFormProvider,
-  service: CountriesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: CountryView,
-  getMandatoryPage: SpecificDataRequiredActionProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: TraderDetailsNavigatorProvider,
+    actions: Actions,
+    formProvider: CountryFormProvider,
+    service: CountriesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: CountryView,
+    getMandatoryPage: SpecificDataRequiredActionProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -50,39 +50,40 @@ class CountryController @Inject() (
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(NamePage))
-    .async {
-      implicit request =>
-        val name = request.arg
-        service.getCountries().map {
-          countryList =>
-            val form = formProvider("traderDetails.consignment.consignee.country", countryList, name)
-            val preparedForm = request.userAnswers.get(CountryPage) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-
-            Ok(view(preparedForm, lrn, countryList.values, mode, name))
+    .async { implicit request =>
+      val name = request.arg
+      service.getCountries().map { countryList =>
+        val form = formProvider("traderDetails.consignment.consignee.country", countryList, name)
+        val preparedForm = request.userAnswers.get(CountryPage) match {
+          case None        => form
+          case Some(value) => form.fill(value)
         }
+
+        Ok(view(preparedForm, lrn, countryList.values, mode, name))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(NamePage))
-    .async {
-      implicit request =>
-        val name = request.arg
-        service.getCountries().flatMap {
-          countryList =>
-            val form = formProvider("traderDetails.consignment.consignee.country", countryList, name)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, countryList.values, mode, name))),
-                value => {
-                  val navigator: UserAnswersNavigator = navigatorProvider(mode)
-                  CountryPage.writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-                }
-              )
-        }
+    .async { implicit request =>
+      val name = request.arg
+      service.getCountries().flatMap { countryList =>
+        val form = formProvider("traderDetails.consignment.consignee.country", countryList, name)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, countryList.values, mode, name))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode)
+              CountryPage
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
+      }
     }
+
 }

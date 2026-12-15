@@ -30,7 +30,10 @@ object RepresentativeViewModel {
 
   class RepresentativeViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages, config: FrontendAppConfig): RepresentativeViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        mode: Mode
+    )(implicit messages: Messages, config: FrontendAppConfig): RepresentativeViewModel = {
       val helper = new RepresentativeCheckYourAnswersHelper(userAnswers, mode)
 
       val section = Section(
@@ -46,5 +49,7 @@ object RepresentativeViewModel {
 
       new RepresentativeViewModel(Seq(section))
     }
+
   }
+
 }

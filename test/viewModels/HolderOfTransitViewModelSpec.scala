@@ -80,4 +80,5 @@ class HolderOfTransitViewModelSpec extends SpecBase with AppWithDefaultMockFixtu
       }
     }
   }
+
 }

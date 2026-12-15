@@ -29,20 +29,29 @@ class ApprovedOperatorViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "traderDetails.consignment.approvedOperator"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Trader details")
+  behave.like(pageWithSectionCaption("Trader details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This reduces the number of mandatory questions in this form, enabling you to complete your declaration with less data.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This reduces the number of mandatory questions in this form, enabling you to complete your declaration with less data."
+    )
+  )
 
-  behave like pageWithHint("You can only use this if you are an approved airline, shipping or rail freight operator and hold a reduced data set authorisation.")
+  behave.like(
+    pageWithHint(
+      "You can only use this if you are an approved airline, shipping or rail freight operator and hold a reduced data set authorisation."
+    )
+  )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
 }

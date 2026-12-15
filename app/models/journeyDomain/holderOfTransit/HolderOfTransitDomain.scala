@@ -37,9 +37,9 @@ object HolderOfTransitDomain {
     }
 
   case class HolderOfTransitWithEori(
-    eori: EoriNumber,
-    additionalContact: Option[AdditionalContactDomain],
-    tir: Option[String]
+      eori: EoriNumber,
+      additionalContact: Option[AdditionalContactDomain],
+      tir: Option[String]
   ) extends HolderOfTransitDomain
 
   object HolderOfTransitWithEori {
@@ -54,11 +54,11 @@ object HolderOfTransitDomain {
   }
 
   case class HolderOfTransitWithoutEori(
-    name: String,
-    country: Country,
-    address: DynamicAddress,
-    additionalContact: Option[AdditionalContactDomain],
-    tir: Option[String]
+      name: String,
+      country: Country,
+      address: DynamicAddress,
+      additionalContact: Option[AdditionalContactDomain],
+      tir: Option[String]
   ) extends HolderOfTransitDomain
 
   object HolderOfTransitWithoutEori {
@@ -71,5 +71,7 @@ object HolderOfTransitDomain {
         AddContactPage.filterOptionalDependent(identity)(AdditionalContactDomain.userAnswersReader),
         DeclarationTypePage.filterOptionalDependent(_ == TIR)(TirIdentificationPage.reader)
       ).map(HolderOfTransitWithoutEori.apply)
+
   }
+
 }

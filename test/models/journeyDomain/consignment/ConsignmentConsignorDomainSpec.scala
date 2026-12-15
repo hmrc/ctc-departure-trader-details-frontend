@@ -175,13 +175,12 @@ class ConsignmentConsignorDomainSpec extends SpecBase with UserAnswersSpecHelper
           .unsafeSetVal(consignor.EoriPage)(eori.value)
           .unsafeSetVal(consignor.AddContactPage)(false)
 
-        forAll(mandatoryPages) {
-          mandatoryPage =>
-            val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
+        forAll(mandatoryPages) { mandatoryPage =>
+          val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
 
-            val result = ConsignorWithEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
+          val result = ConsignorWithEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
 
-            result.left.value.page mustEqual mandatoryPage
+          result.left.value.page mustEqual mandatoryPage
         }
       }
 
@@ -198,13 +197,12 @@ class ConsignmentConsignorDomainSpec extends SpecBase with UserAnswersSpecHelper
           .unsafeSetVal(consignor.contact.NamePage)(contactName)
           .unsafeSetVal(consignor.contact.TelephoneNumberPage)(contactPhone)
 
-        forAll(mandatoryPages) {
-          mandatoryPage =>
-            val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
+        forAll(mandatoryPages) { mandatoryPage =>
+          val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
 
-            val result = ConsignorWithEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
+          val result = ConsignorWithEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
 
-            result.left.value.page mustEqual mandatoryPage
+          result.left.value.page mustEqual mandatoryPage
         }
       }
     }
@@ -293,13 +291,12 @@ class ConsignmentConsignorDomainSpec extends SpecBase with UserAnswersSpecHelper
           .unsafeSetVal(consignor.AddressPage)(address)
           .unsafeSetVal(consignor.AddContactPage)(false)
 
-        forAll(mandatoryPages) {
-          mandatoryPage =>
-            val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
+        forAll(mandatoryPages) { mandatoryPage =>
+          val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
 
-            val result = ConsignorWithoutEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
+          val result = ConsignorWithoutEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
 
-            result.left.value.page mustEqual mandatoryPage
+          result.left.value.page mustEqual mandatoryPage
         }
       }
 
@@ -318,15 +315,15 @@ class ConsignmentConsignorDomainSpec extends SpecBase with UserAnswersSpecHelper
           .unsafeSetVal(consignor.contact.NamePage)(contactName)
           .unsafeSetVal(consignor.contact.TelephoneNumberPage)(contactPhone)
 
-        forAll(mandatoryPages) {
-          mandatoryPage =>
-            val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
+        forAll(mandatoryPages) { mandatoryPage =>
+          val invalidUserAnswers = userAnswers.unsafeRemove(mandatoryPage)
 
-            val result = ConsignorWithoutEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
+          val result = ConsignorWithoutEori.userAnswersReader.apply(Nil).run(invalidUserAnswers)
 
-            result.left.value.page mustEqual mandatoryPage
+          result.left.value.page mustEqual mandatoryPage
         }
       }
     }
   }
+
 }

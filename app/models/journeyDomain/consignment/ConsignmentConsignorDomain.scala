@@ -34,8 +34,8 @@ object ConsignmentConsignorDomain {
     }
 
   case class ConsignorWithEori(
-    eori: EoriNumber,
-    contact: Option[ConsignmentConsignorContactDomain]
+      eori: EoriNumber,
+      contact: Option[ConsignmentConsignorContactDomain]
   ) extends ConsignmentConsignorDomain
 
   object ConsignorWithEori {
@@ -49,10 +49,10 @@ object ConsignmentConsignorDomain {
   }
 
   case class ConsignorWithoutEori(
-    name: String,
-    country: Country,
-    address: DynamicAddress,
-    contact: Option[ConsignmentConsignorContactDomain]
+      name: String,
+      country: Country,
+      address: DynamicAddress,
+      contact: Option[ConsignmentConsignorContactDomain]
   ) extends ConsignmentConsignorDomain
 
   object ConsignorWithoutEori {
@@ -64,5 +64,7 @@ object ConsignmentConsignorDomain {
         AddressPage.reader,
         AddContactPage.filterOptionalDependent(identity)(ConsignmentConsignorContactDomain.userAnswersReader)
       ).map(ConsignorWithoutEori.apply)
+
   }
+
 }

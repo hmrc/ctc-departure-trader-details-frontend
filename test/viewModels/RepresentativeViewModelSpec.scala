@@ -65,4 +65,5 @@ class RepresentativeViewModelSpec extends SpecBase with AppWithDefaultMockFixtur
       }
     }
   }
+
 }

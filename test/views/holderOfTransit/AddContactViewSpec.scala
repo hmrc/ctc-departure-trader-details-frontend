@@ -29,22 +29,24 @@ class AddContactViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "traderDetails.holderOfTransit.addContact"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Trader details - Transit holder")
+  behave.like(pageWithSectionCaption("Trader details - Transit holder"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "This is additional contact information for if Customs have any queries."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is additional contact information for if Customs have any queries."
+    )
   )
 
-  behave like pageWithHint("Adding a contact is optional.")
+  behave.like(pageWithHint("Adding a contact is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

@@ -37,23 +37,29 @@ class TirIdNumberFormProviderSpec extends StringFieldBehaviours with FieldBehavi
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form = form,
-      fieldName = fieldName,
-      validDataGenerator = stringsThatMatchRegex(tirIdNumberFormatRegex)
+    behave.like(
+      fieldThatBindsValidData(
+        form = form,
+        fieldName = fieldName,
+        validDataGenerator = stringsThatMatchRegex(tirIdNumberFormatRegex)
+      )
     )
 
-    behave like mandatoryField(
-      form = form,
-      fieldName = fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form = form,
+        fieldName = fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithMaxLength(
-      form,
-      fieldName,
-      tirMaxLength,
-      FormError(fieldName, lengthKey, Seq(tirMaxLength))
+    behave.like(
+      fieldWithMaxLength(
+        form,
+        fieldName,
+        tirMaxLength,
+        FormError(fieldName, lengthKey, Seq(tirMaxLength))
+      )
     )
 
     "must not bind strings that do not match character regex" in {
@@ -62,10 +68,9 @@ class TirIdNumberFormProviderSpec extends StringFieldBehaviours with FieldBehavi
 
       val expectedError = FormError(fieldName, invalidCharacterKey, Seq(tirIdNumberCharacterRegex.regex))
 
-      forAll(invalidCharacters) {
-        invalidCharacter =>
-          val result: Field = form.bind(Map(fieldName -> invalidCharacter)).apply(fieldName)
-          result.errors must contain(expectedError)
+      forAll(invalidCharacters) { invalidCharacter =>
+        val result: Field = form.bind(Map(fieldName -> invalidCharacter)).apply(fieldName)
+        result.errors must contain(expectedError)
       }
     }
 
@@ -82,11 +87,11 @@ class TirIdNumberFormProviderSpec extends StringFieldBehaviours with FieldBehavi
 
       val expectedError = FormError(fieldName, invalidFormatKey, Seq(tirIdNumberFormatRegex.regex))
 
-      forAll(invalidFormats) {
-        invalidString =>
-          val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
-          result.errors must contain(expectedError)
+      forAll(invalidFormats) { invalidString =>
+        val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
+        result.errors must contain(expectedError)
       }
     }
   }
+
 }

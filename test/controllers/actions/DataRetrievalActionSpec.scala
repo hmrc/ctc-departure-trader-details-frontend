@@ -35,10 +35,9 @@ class DataRetrievalActionSpec extends SpecBase with AppWithDefaultMockFixtures {
     actionProvider(lrn)
       .invokeBlock(
         IdentifierRequest(fakeRequest, eoriNumber),
-        {
-          (request: OptionalDataRequest[AnyContent]) =>
-            f(request)
-            Future.successful(Results.Ok)
+        { (request: OptionalDataRequest[AnyContent]) =>
+          f(request)
+          Future.successful(Results.Ok)
         }
       )
       .futureValue
@@ -72,4 +71,5 @@ class DataRetrievalActionSpec extends SpecBase with AppWithDefaultMockFixtures {
       }
     }
   }
+
 }

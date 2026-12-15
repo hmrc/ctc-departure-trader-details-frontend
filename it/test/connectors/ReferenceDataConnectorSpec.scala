@@ -30,7 +30,11 @@ import play.api.test.Helpers.running
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler with ScalaCheckPropertyChecks with EitherValues {
+class ReferenceDataConnectorSpec
+    extends ItSpecBase
+    with WireMockServerHandler
+    with ScalaCheckPropertyChecks
+    with EitherValues {
 
   private val baseUrl = "customs-reference-data/test-only"
 
@@ -91,13 +95,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getCountriesFullList().futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getCountriesFullList())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getCountriesFullList())
-      }
     }
 
     "getCountriesWithoutZipCountry" - {
@@ -118,7 +120,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       "must throw a NoReferenceDataFoundException for an empty response" in {
         val countryId = "FR"
-        checkNoReferenceDataFoundResponse(url(countryId), emptyResponseJson, connector.getCountriesWithoutZipCountry(countryId))
+        checkNoReferenceDataFoundResponse(
+          url(countryId),
+          emptyResponseJson,
+          connector.getCountriesWithoutZipCountry(countryId)
+        )
       }
 
       "must return an exception when an error response is returned" in {
@@ -128,7 +134,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
     }
   }
 
-  private def checkNoReferenceDataFoundResponse(url: String, json: String, result: => Future[Either[Exception, ?]]): Assertion = {
+  private def checkNoReferenceDataFoundResponse(
+      url: String,
+      json: String,
+      result: => Future[Either[Exception, ?]]
+  ): Assertion = {
     server.stubFor(
       get(urlEqualTo(url))
         .willReturn(okJson(json))
@@ -140,17 +150,16 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
   private def checkErrorResponse(url: String, result: => Future[Either[Exception, ?]]): Assertion = {
     val errorResponses: Gen[Int] = Gen.chooseNum(400: Int, 599: Int)
 
-    forAll(errorResponses) {
-      errorResponse =>
-        server.stubFor(
-          get(urlEqualTo(url))
-            .willReturn(
-              aResponse()
-                .withStatus(errorResponse)
-            )
-        )
+    forAll(errorResponses) { errorResponse =>
+      server.stubFor(
+        get(urlEqualTo(url))
+          .willReturn(
+            aResponse()
+              .withStatus(errorResponse)
+          )
+      )
 
-        result.futureValue.left.value mustBe an[Exception]
+      result.futureValue.left.value mustBe an[Exception]
     }
   }
 

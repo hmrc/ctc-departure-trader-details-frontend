@@ -41,4 +41,5 @@ case object AddDetailsPage extends QuestionPage[Boolean] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(controllers.representative.routes.AddDetailsController.onPageLoad(userAnswers.lrn, mode))
+
 }

@@ -83,4 +83,5 @@ class ConsignmentConsignorContactDomainSpec extends SpecBase with UserAnswersSpe
       }
     }
   }
+
 }

@@ -148,4 +148,5 @@ class EoriYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures w
 
     }
   }
+
 }

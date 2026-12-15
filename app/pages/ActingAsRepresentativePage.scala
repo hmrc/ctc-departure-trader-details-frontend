@@ -38,4 +38,5 @@ case object ActingAsRepresentativePage extends QuestionPage[Boolean] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(controllers.routes.ActingAsRepresentativeController.onPageLoad(userAnswers.lrn, mode))
+
 }

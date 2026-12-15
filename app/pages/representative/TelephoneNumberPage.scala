@@ -30,4 +30,5 @@ case object TelephoneNumberPage extends QuestionPage[String] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(controllers.representative.routes.TelephoneNumberController.onPageLoad(userAnswers.lrn, mode))
+
 }
